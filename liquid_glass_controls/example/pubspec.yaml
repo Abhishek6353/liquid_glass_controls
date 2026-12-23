@@ -1,0 +1,23 @@
+name: liquid_glass_controls_example
+description: Interactive Liquid Glass component gallery.
+publish_to: none
+version: 1.0.0+2
+
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+
+dependencies:
+  cupertino_icons: ^1.0.8
+  flutter:
+    sdk: flutter
+  liquid_glass_controls:
+    path: ../
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/
