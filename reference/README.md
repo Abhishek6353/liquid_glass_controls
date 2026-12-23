@@ -10,7 +10,7 @@ Use an iPhone 17 Pro simulator on iOS 26.5, portrait, default text size, light a
 
 1. Build and run GlassReference on the simulator.
 2. Run `flutter pub get` and `flutter run` in the Flutter example on that simulator. Leave the app installed.
-3. In Xcode, run the **GlassChecks** test scheme on the same simulator. The gallery test launches each application and saves named screenshots in the result bundle. It checks the moving state, controls, button callback and presentations. The native inputs test uses the Notifications and Volume accessibility labels to check switch values and a slider drag in the Flutter app.
+3. In Xcode, run the **GlassChecks** test scheme on the same simulator. The gallery test launches each application and saves named screenshots in the result bundle. It checks the moving state, controls, button callback and presentations. The native inputs test uses the Notifications and Volume accessibility labels to check switch values and a slider drag in the Flutter app. The switch and menu test selects dark mode in both apps, taps the left and right sides of the switch track twice each, long presses the context menu, checks that Share is disabled and chooses Save.
 4. Review the screenshots and any video of the interactions. A passing automation run alone does not establish visual parity.
 
 The [verification summary](../verification/CHECKS.md) describes the observed differences and outstanding device checks. The [isolated toggle reference](../verification/Reference.swift) shows the earlier switch comparison setup.

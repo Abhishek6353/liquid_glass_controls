@@ -12,3 +12,4 @@ export 'src/slider.dart';
 export 'src/inputs.dart';
 export 'src/overlays.dart';
 export 'src/group.dart';
+export 'src/backdrop_group.dart' show GlassBackdropGroup;

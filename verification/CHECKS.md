@@ -1,6 +1,6 @@
 # Testing Liquid Glass Controls
 
-Run the Flutter checks from the repository root.
+See the [beta results](BETA.md) for updated coverage and device timings. Run the Flutter checks from the repository root.
 
 ```sh
 cd liquid_glass_controls
@@ -21,6 +21,6 @@ The 18 package and 5 example tests passed on Flutter 3.47.2. The two [iOS UI tes
 
 The full local verification archive includes raw recordings, reports and per-device captures. The optional `tooling/render.sh` script needs those original recordings. To measure the included switch sheets on macOS, run `xcrun swift tooling/Measure.swift comparison-light.png comparison-dark.png` from this directory.
 
-## Before a public release
+## Original release checklist for 0.2.0-dev.1
 
 Compare each component with SwiftUI in light and dark appearance, including drags, cancellation, disabled states and transitions. Check short taps across the switch thumb and track, VoiceOver, TalkBack, large text, reduced motion and reduced transparency. Measure rendering on physical devices and check pre-26 iOS, Android API 24 and the automatic fallback on devices without shader filters. The simulator checks alone cannot establish visual parity or performance.

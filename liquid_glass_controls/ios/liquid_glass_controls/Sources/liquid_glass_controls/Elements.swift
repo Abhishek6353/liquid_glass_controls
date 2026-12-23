@@ -12,7 +12,7 @@ extension ControlView {
           if active {
             model.emit("reselect", i)
           } else {
-            withAnimation(.snappy(duration: 0.25)) { model.choose(i) }
+            withAnimation(p.flag("motion") ? .snappy(duration: 0.25) : nil) { model.choose(i) }
           }
         } label: {
           VStack(spacing: 3) {

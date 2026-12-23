@@ -98,7 +98,7 @@ class GlassButton extends StatelessWidget {
     final flutter = ButtonFace(
       enabled: onPressed != null,
       action: onPressed,
-      label: semanticLabel,
+      label: semanticLabel ?? title,
       child: GlassContainer(
         height: h,
         width: title != null ? double.infinity : width,
@@ -165,6 +165,7 @@ class ButtonFace extends StatelessWidget {
   final Widget child;
   @override
   Widget build(BuildContext context) => Semantics(
+    container: true,
     button: true,
     label: label,
     enabled: enabled,

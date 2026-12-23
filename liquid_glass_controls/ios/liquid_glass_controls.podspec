@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name = 'liquid_glass_controls'
-  s.version = '0.2.0-dev.1'
+  s.version = '0.2.0-beta.1'
   s.summary = 'Native Liquid Glass controls and presentations for Flutter.'
   s.homepage = 'https://github.com/Abhishek6353/liquid_glass_controls'
   s.license = { :type => 'MIT', :file => '../LICENSE' }

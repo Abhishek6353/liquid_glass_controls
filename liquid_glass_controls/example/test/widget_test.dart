@@ -3,9 +3,27 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_controls/liquid_glass_controls.dart';
 import 'package:liquid_glass_controls_example/main.dart';
+import 'package:liquid_glass_controls_example/gallery_artwork.dart';
 import 'package:liquid_glass_controls_example/switch_demo.dart' show Comparison;
 
 void main() {
+  testWidgets('gallery can render a landscape without local photographs', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      const CupertinoApp(home: GalleryArtwork('no-such-photo')),
+    );
+    expect(find.byType(Image), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(GalleryArtwork),
+        matching: find.byType(CustomPaint),
+      ),
+      findsOneWidget,
+    );
+    expect(t.takeException(), isNull);
+  });
+
   for (final name in ['switch', 'glass']) {
     testWidgets('consuming app bundles the $name shader', (tester) async {
       final shader = await tester.runAsync(() async {

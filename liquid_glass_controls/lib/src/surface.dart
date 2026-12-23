@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/rendering.dart';
 import 'platform.dart';
 import 'theme.dart';
+import 'backdrop_group.dart';
 
 /// A live backdrop with a Flutter child. The child owns its input and semantics.
 class GlassContainer extends StatelessWidget {
@@ -113,9 +114,12 @@ class _FlutterGlassState extends State<FlutterGlass> {
   }
 
   Widget _filtered(BuildContext context, GlassStyle style, Widget overlay) {
+    final group = context
+        .dependOnInheritedWidgetOfExactType<GlassBackdropScope>();
     final sigma =
         style.blur * (style.variant == GlassVariant.clear ? 0.18 : 1.0);
-    if (style.refraction > 0 &&
+    if (group?.blurOnly != true &&
+        style.refraction > 0 &&
         GlassTheme.rendererOf(context) != GlassRenderer.blur &&
         ui.ImageFilter.isShaderFilterSupported) {
       if (!_tried) {
@@ -148,6 +152,7 @@ class _FlutterGlassState extends State<FlutterGlass> {
           fit: StackFit.expand,
           children: [
             BackdropFilter(
+              backdropGroupKey: group?.backdrop,
               filter: ui.ImageFilter.blur(
                 sigmaX: sigma * .72,
                 sigmaY: sigma * .72,
@@ -160,6 +165,7 @@ class _FlutterGlassState extends State<FlutterGlass> {
       }
     }
     return BackdropFilter(
+      backdropGroupKey: group?.backdrop,
       filter: ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
       child: overlay,
     );
@@ -223,7 +229,9 @@ class _FlutterGlassState extends State<FlutterGlass> {
       ),
       child: ClipRRect(
         borderRadius: radius,
-        child: opaque ? overlay : _filtered(context, style, overlay),
+        child: opaque || wash.a >= 1.0
+            ? overlay
+            : _filtered(context, style, overlay),
       ),
     );
   }

@@ -57,6 +57,7 @@ class GlassTabBar extends StatelessWidget {
         native: tabs.every((t) => t.systemImage != null) && n <= 5,
         data: {
           'value': index,
+          'motion': !MediaQuery.disableAnimationsOf(context),
           'items': [
             for (final t in tabs) {'label': t.label, 'symbol': t.systemImage},
           ],

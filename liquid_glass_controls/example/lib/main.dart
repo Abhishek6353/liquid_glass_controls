@@ -1,9 +1,16 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:liquid_glass_controls/liquid_glass_controls.dart';
 import 'pages.dart';
+import 'gallery_artwork.dart';
 
 const accent = Color(0xff007aff);
-void main() => runApp(const Gallery());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await GalleryArtwork.loadManifest();
+  runApp(const Gallery());
+}
 
 class Gallery extends StatefulWidget {
   const Gallery({super.key});
@@ -16,6 +23,17 @@ class _GalleryState extends State<Gallery> {
       GlassRenderer.values[const int.fromEnvironment('MODE', defaultValue: 0)];
   bool? dark;
   bool opaque = false;
+
+  Future<void> _changeTheme(bool value) async {
+    setState(() => dark = value);
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      const channel = OptionalMethodChannel(
+        'liquid_glass_controls_example/appearance',
+      );
+      await channel.invokeMethod<void>('setDark', value);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => GlassTheme(
     renderer: renderer,
@@ -33,7 +51,7 @@ class _GalleryState extends State<Gallery> {
       ),
       home: Home(
         onMode: (r) => setState(() => renderer = r),
-        onTheme: (v) => setState(() => dark = v),
+        onTheme: _changeTheme,
         onOpaque: (v) => setState(() => opaque = v),
       ),
     ),
@@ -83,79 +101,85 @@ class _HomeState extends State<Home> {
     final bottom = MediaQuery.paddingOf(context).bottom;
     return CupertinoPageScaffold(
       backgroundColor: CupertinoColors.systemGroupedBackground,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          IndexedStack(
-            index: index,
-            sizing: StackFit.expand,
-            children: [
-              if (index == 0) const MotionScene() else const SizedBox.shrink(),
-              if (visited.contains(1))
-                ControlsPage(onOpaque: widget.onOpaque)
-              else
-                const SizedBox.shrink(),
-              if (visited.contains(2))
-                const OverlaysPage()
-              else
-                const SizedBox.shrink(),
-            ],
-          ),
-          Positioned(
-            top: top + 4,
-            left: 18,
-            right: 18,
-            child: Row(
+      child: GlassBackdropGroup(
+        enabled: index == 0,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            IndexedStack(
+              index: index,
+              sizing: StackFit.expand,
               children: [
-                Expanded(
-                  child: GlassContainer(
-                    height: 48,
-                    style: const GlassStyle(radius: 26),
-                    padding: const EdgeInsets.all(4),
-                    child: CupertinoSlidingSegmentedControl<GlassRenderer>(
-                      key: const ValueKey('renderer'),
-                      groupValue: mode,
-                      backgroundColor: const Color(0x00000000),
-                      padding: EdgeInsets.zero,
-                      children: const {
-                        GlassRenderer.automatic: Text('Auto'),
-                        GlassRenderer.flutter: Text('Shader'),
-                        GlassRenderer.blur: Text('Blur'),
-                      },
-                      onValueChanged: (v) {
-                        if (v != null) widget.onMode(v);
-                      },
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                GlassIconButton(
-                  semanticLabel: dark ? 'Light mode' : 'Dark mode',
-                  systemImage: dark ? 'sun.max.fill' : 'moon.fill',
-                  icon: Icon(
-                    dark
-                        ? CupertinoIcons.sun_max_fill
-                        : CupertinoIcons.moon_fill,
-                  ),
-                  onPressed: () => widget.onTheme(!dark),
-                ),
+                if (index == 0)
+                  const MotionScene()
+                else
+                  const SizedBox.shrink(),
+                if (visited.contains(1))
+                  ControlsPage(onOpaque: widget.onOpaque)
+                else
+                  const SizedBox.shrink(),
+                if (visited.contains(2))
+                  const OverlaysPage()
+                else
+                  const SizedBox.shrink(),
               ],
             ),
-          ),
-          Positioned(
-            left: 14,
-            right: 14,
-            bottom: bottom + 6,
-            child: GlassTabBar(
-              index: index,
-              tabs: tabs,
-              onChanged: (i) {
-                FocusManager.instance.primaryFocus?.unfocus();
-                setState(() => index = i);
-              },
+            Positioned(
+              top: top + 4,
+              left: 18,
+              right: 18,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: GlassContainer(
+                      height: 48,
+                      style: const GlassStyle(radius: 26),
+                      padding: const EdgeInsets.all(4),
+                      child: CupertinoSlidingSegmentedControl<GlassRenderer>(
+                        key: const ValueKey('renderer'),
+                        groupValue: mode,
+                        backgroundColor: const Color(0x00000000),
+                        padding: EdgeInsets.zero,
+                        children: const {
+                          GlassRenderer.automatic: Text('Auto'),
+                          GlassRenderer.flutter: Text('Shader'),
+                          GlassRenderer.blur: Text('Blur'),
+                        },
+                        onValueChanged: (v) {
+                          if (v != null) widget.onMode(v);
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  GlassIconButton(
+                    semanticLabel: dark ? 'Light mode' : 'Dark mode',
+                    systemImage: dark ? 'sun.max.fill' : 'moon.fill',
+                    icon: Icon(
+                      dark
+                          ? CupertinoIcons.sun_max_fill
+                          : CupertinoIcons.moon_fill,
+                    ),
+                    onPressed: () => widget.onTheme(!dark),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+            Positioned(
+              left: 14,
+              right: 14,
+              bottom: bottom + 6,
+              child: GlassTabBar(
+                index: index,
+                tabs: tabs,
+                onChanged: (i) {
+                  FocusManager.instance.primaryFocus?.unfocus();
+                  setState(() => index = i);
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -248,13 +272,7 @@ class _MotionSceneState extends State<MotionScene>
           itemCount: 12,
           itemBuilder: (context, i) {
             const photos = ['coast', 'bay_bridge', 'boston', 'embarcadero'];
-            Widget photo(int n) => Image.asset(
-              'assets/${photos[n % 4]}.jpg',
-              fit: BoxFit.cover,
-              excludeFromSemantics: true,
-              width: double.infinity,
-              height: double.infinity,
-            );
+            Widget photo(int n) => GalleryArtwork(photos[n % photos.length]);
             if (i == 0) return SizedBox(height: h, child: photo(0));
             return SizedBox(
               height: h * .48,

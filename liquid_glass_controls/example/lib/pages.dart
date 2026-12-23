@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:liquid_glass_controls/liquid_glass_controls.dart';
+import 'gallery_artwork.dart';
 import 'switch_demo.dart' show Comparison;
 
 const _gap = SizedBox(height: 12);
@@ -216,7 +217,7 @@ class _ControlsPageState extends State<ControlsPage> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset('assets/boston.jpg', fit: BoxFit.cover),
+            const GalleryArtwork('boston'),
             Padding(
               padding: const EdgeInsets.all(12),
               child: Row(
@@ -389,11 +390,7 @@ class _OverlaysPageState extends State<OverlaysPage> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(
-              'assets/coast.jpg',
-              fit: BoxFit.cover,
-              alignment: Alignment.bottomCenter,
-            ),
+            const GalleryArtwork('coast', alignment: Alignment.bottomCenter),
             Positioned(
               top: 10,
               left: 10,
@@ -440,11 +437,10 @@ class _OverlaysPageState extends State<OverlaysPage> {
                 builder: (_) => Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Image.asset(
-                      'assets/coast.jpg',
+                    const SizedBox(
                       height: 144,
                       width: double.infinity,
-                      fit: BoxFit.cover,
+                      child: GalleryArtwork('coast'),
                     ),
                     const Padding(
                       padding: EdgeInsets.all(18),
@@ -467,7 +463,7 @@ class _OverlaysPageState extends State<OverlaysPage> {
                 itemCount: 24,
                 itemBuilder: (ctx, i) => CupertinoListTile(
                   title: Text('Photo ${i + 1}'),
-                  leading: Image.asset('assets/coast.jpg', fit: BoxFit.cover),
+                  leading: const GalleryArtwork('coast'),
                   onTap: () {
                     result('Photo ${i + 1}');
                     Navigator.pop(ctx);

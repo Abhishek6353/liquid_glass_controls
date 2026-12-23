@@ -1,0 +1,2 @@
+# Local comparison photos are excluded from the public package.
+*.jpg

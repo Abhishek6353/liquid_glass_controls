@@ -76,6 +76,7 @@ private final class ControlRoot: UIView {
   init(frame: CGRect, model: ControlState) {
     host = UIHostingController(rootView: ControlView(model: model))
     super.init(frame: frame)
+    applyAppearance(model.data)
     backgroundColor = .clear
     host.view.backgroundColor = .clear
     host.view.isOpaque = false
@@ -89,6 +90,14 @@ private final class ControlRoot: UIView {
     }
   }
   required init?(coder: NSCoder) { nil }
+  // Context menus use UIKit's trait collection outside the SwiftUI tree.
+  func applyAppearance(_ properties: Properties) {
+    let style: UIUserInterfaceStyle = properties.flag("dark") ? .dark : .light
+    if overrideUserInterfaceStyle != style {
+      overrideUserInterfaceStyle = style
+      host.overrideUserInterfaceStyle = style
+    }
+  }
   override func didMoveToWindow() {
     super.didMoveToWindow()
     guard window != nil else {
@@ -123,11 +132,12 @@ private final class GlassHost: NSObject, FlutterPlatformView {
     state = model
     container = ControlRoot(frame: frame, model: model)
     super.init()
-    channel.setMethodCallHandler { [weak model] call, result in
+    channel.setMethodCallHandler { [weak model, weak container] call, result in
       guard call.method == "update", let next = call.arguments as? Properties else {
         result(FlutterMethodNotImplemented)
         return
       }
+      container?.applyAppearance(next)
       model?.update(next)
       result(nil)
     }

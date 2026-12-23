@@ -275,6 +275,47 @@ Future<T?> showGlassSheet<T>({
   );
 }
 
+Widget _menuItem(BuildContext context, GlassAction action, int index) {
+  void select() {
+    if (ModalRoute.of(context)?.isCurrent == true) {
+      Navigator.pop(context, index);
+    }
+  }
+
+  final enabled = action.onPressed != null;
+  // Own the accessibility action so disabled items cannot expose a tap
+  // through the underlying Cupertino gesture recognizer.
+  return Semantics(
+    container: true,
+    button: true,
+    enabled: enabled,
+    label: action.label,
+    excludeSemantics: true,
+    onTap: enabled ? select : null,
+    child: CupertinoButton(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+      onPressed: enabled ? select : null,
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              action.label,
+              style: TextStyle(
+                color: !enabled
+                    ? CupertinoColors.inactiveGray
+                    : action.destructive
+                    ? CupertinoColors.systemRed.resolveFrom(context)
+                    : CupertinoColors.label.resolveFrom(context),
+              ),
+            ),
+          ),
+          ?action.icon,
+        ],
+      ),
+    ),
+  );
+}
+
 Future<void> _openMenu(BuildContext context, List<GlassAction> actions) async {
   final selection = await showGlassPopover<int>(
     context: context,
@@ -284,33 +325,7 @@ Future<void> _openMenu(BuildContext context, List<GlassAction> actions) async {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (int i = 0; i < actions.length; i++)
-            CupertinoButton(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
-              onPressed: actions[i].onPressed == null
-                  ? null
-                  : () {
-                      if (ModalRoute.of(ctx)?.isCurrent == true) {
-                        Navigator.pop(ctx, i);
-                      }
-                    },
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      actions[i].label,
-                      style: TextStyle(
-                        color: actions[i].onPressed == null
-                            ? CupertinoColors.inactiveGray
-                            : actions[i].destructive
-                            ? CupertinoColors.systemRed.resolveFrom(ctx)
-                            : CupertinoColors.label.resolveFrom(ctx),
-                      ),
-                    ),
-                  ),
-                  ?actions[i].icon,
-                ],
-              ),
-            ),
+            _menuItem(ctx, actions[i], i),
         ],
       ),
     ),
@@ -332,12 +347,15 @@ class GlassMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     void open() => _openMenu(context, actions);
     if (child != null) {
-      return GestureDetector(
+      return Semantics(
+        container: true,
+        button: true,
+        label: label,
+        enabled: actions.isNotEmpty,
+        excludeSemantics: true,
         onTap: actions.isEmpty ? null : open,
-        child: Semantics(
-          button: true,
-          label: label,
-          enabled: actions.isNotEmpty,
+        child: GestureDetector(
+          onTap: actions.isEmpty ? null : open,
           child: child,
         ),
       );
@@ -373,12 +391,21 @@ class GlassContextMenu extends StatelessWidget {
   final Widget? child;
   @override
   Widget build(BuildContext context) {
-    final fallback = GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onLongPress: actions.isEmpty ? null : () => _openMenu(context, actions),
-      child:
-          child ??
-          GlassContainer(height: 48, child: Center(child: Text(label))),
+    void open() => _openMenu(context, actions);
+    final fallback = Semantics(
+      container: true,
+      button: true,
+      label: label,
+      enabled: actions.isNotEmpty,
+      excludeSemantics: true,
+      onLongPress: actions.isEmpty ? null : open,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onLongPress: actions.isEmpty ? null : open,
+        child:
+            child ??
+            GlassContainer(height: 48, child: Center(child: Text(label))),
+      ),
     );
     if (child != null) return fallback;
     return SizedBox(
