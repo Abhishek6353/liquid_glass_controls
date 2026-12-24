@@ -6,6 +6,8 @@ uniform float pixelRatio;
 uniform float softness;
 uniform vec2 widgetOrigin;
 uniform vec2 widgetSize;
+uniform float pressure;
+uniform vec2 touchPoint;
 uniform sampler2D backdrop;
 out vec4 fragColor;
 
@@ -30,16 +32,21 @@ void main(){
     n*=sign(local-h);
     float edge=1.-smoothstep(0.,max(2.,min(r,14.*pixelRatio)),d);
     vec2 bend=n*strength*edge*edge*min(r*.55,8.*pixelRatio);
-    vec2 mid=p-bend;
+    // The held surface swells into a lens centered under the finger.
+    vec2 delta=local-h*(1.+touchPoint);
+    float falloff=1./(1.+dot(delta,delta)/max(1.,3.*h.y*h.y));
+    float swell=pressure*(.55+.45*falloff);
+    bend*=1.+swell*.84;
+    vec2 mid=p-bend-delta*(falloff*pressure*.21*strength);
     vec2 a=vec2(softness*pixelRatio*(1.-edge*.7),0);
     vec2 b=a.yx;
     vec4 base=sampleAt(mid);
     vec4 blur=(sampleAt(mid+a)+sampleAt(mid-a)+sampleAt(mid+b)+sampleAt(mid-b)+
         sampleAt(mid+(a+b)*.46)+sampleAt(mid+(a-b)*.46)+
         sampleAt(mid-(a+b)*.46)+sampleAt(mid-(a-b)*.46)+base*2.)*.1;
-    blur.r=mix(blur.r,sampleAt(mid+bend*.12).r,edge*.68);
-    blur.b=mix(blur.b,sampleAt(mid-bend*.12).b,edge*.68);
+    blur.r=mix(blur.r,sampleAt(mid+bend*(.12+.10*swell)).r,edge*.68);
+    blur.b=mix(blur.b,sampleAt(mid-bend*(.12+.10*swell)).b,edge*.68);
     float light=dot(n,vec2(-.48,-.877));
-    float shine=(light*light*.24+.05)*edge*edge;
+    float shine=(light*light*.24+.05+.16*swell)*edge*edge;
     fragColor=vec4(mix(blur.rgb,vec3(blur.a),shine),blur.a);
 }

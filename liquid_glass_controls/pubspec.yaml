@@ -1,6 +1,6 @@
 name: liquid_glass_controls
 description: Liquid Glass controls for iOS and Android with SwiftUI integration, live Flutter backdrop shaders, and blur fallbacks.
-version: 0.2.0-beta.1
+version: 0.2.0-beta.2
 repository: https://github.com/Abhishek6353/liquid_glass_controls
 publish_to: none
 
@@ -28,4 +28,5 @@ flutter:
         pluginClass: LiquidGlassControlsPlugin
   shaders:
     - shaders/switch.frag
+    - shaders/slider.frag
     - shaders/glass.frag

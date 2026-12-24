@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
 import 'buttons.dart';
+import 'liquid.dart';
 import 'platform.dart';
 import 'surface.dart';
 import 'theme.dart';
@@ -47,13 +48,29 @@ Future<bool> showGlassAlert({
           actions: [
             CupertinoDialogAction(
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text(cancel),
+              child: GlassResponse(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  child: Text(cancel),
+                ),
+              ),
             ),
             CupertinoDialogAction(
               isDestructiveAction: destructive,
               isDefaultAction: !destructive,
               onPressed: () => Navigator.pop(ctx, true),
-              child: Text(confirmLabel),
+              child: GlassResponse(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  child: Text(confirmLabel),
+                ),
+              ),
             ),
           ],
         ),
@@ -88,7 +105,7 @@ Future<T?> showGlassPopover<T>({
     barrierDismissible: true,
     barrierLabel: CupertinoLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: const Color(0x20000000),
-    transitionDuration: glassDuration(context, 165),
+    transitionDuration: glassDuration(context, 235),
     pageBuilder: (ctx, _, _) {
       if (!context.mounted) return const SizedBox.shrink();
       return _inheritGlass(
@@ -124,17 +141,19 @@ Future<T?> showGlassPopover<T>({
                 child: child,
               ),
 
-              child: GlassContainer(
-                style: GlassStyle(
-                  radius: 24,
-                  tint: CupertinoColors.secondarySystemGroupedBackground
-                      .resolveFrom(ctx)
-                      .withValues(alpha: .68),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: SingleChildScrollView(
-                    child: Builder(builder: builder),
+              child: _LiquidEntrance(
+                child: GlassContainer(
+                  style: GlassStyle(
+                    radius: 24,
+                    tint: CupertinoColors.secondarySystemGroupedBackground
+                        .resolveFrom(ctx)
+                        .withValues(alpha: .68),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24),
+                    child: SingleChildScrollView(
+                      child: Builder(builder: builder),
+                    ),
                   ),
                 ),
               ),
@@ -229,38 +248,41 @@ Future<T?> showGlassSheet<T>({
                     : null,
                 builder: (sheetContext, scroll) => Padding(
                   padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-                  child: GlassContainer(
-                    style: GlassStyle(
-                      radius: 32,
-                      tint: CupertinoColors.secondarySystemGroupedBackground
-                          .resolveFrom(ctx)
-                          .withValues(alpha: .68),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(32),
-                      child: SafeArea(
-                        top: false,
-                        child: Stack(
-                          children: [
-                            Positioned.fill(
-                              top: 20,
-                              child: builder(sheetContext, scroll),
-                            ),
-                            const Positioned(
-                              top: 8,
-                              left: 0,
-                              right: 0,
-                              child: Center(
-                                child: DecoratedBox(
-                                  decoration: ShapeDecoration(
-                                    shape: StadiumBorder(),
-                                    color: CupertinoColors.systemGrey,
+                  child: _LiquidEntrance(
+                    sheet: true,
+                    child: GlassContainer(
+                      style: GlassStyle(
+                        radius: 32,
+                        tint: CupertinoColors.secondarySystemGroupedBackground
+                            .resolveFrom(ctx)
+                            .withValues(alpha: .68),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(32),
+                        child: SafeArea(
+                          top: false,
+                          child: Stack(
+                            children: [
+                              Positioned.fill(
+                                top: 20,
+                                child: builder(sheetContext, scroll),
+                              ),
+                              const Positioned(
+                                top: 8,
+                                left: 0,
+                                right: 0,
+                                child: Center(
+                                  child: DecoratedBox(
+                                    decoration: ShapeDecoration(
+                                      shape: StadiumBorder(),
+                                      color: CupertinoColors.systemGrey,
+                                    ),
+                                    child: SizedBox(width: 36, height: 5),
                                   ),
-                                  child: SizedBox(width: 36, height: 5),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -292,25 +314,30 @@ Widget _menuItem(BuildContext context, GlassAction action, int index) {
     label: action.label,
     excludeSemantics: true,
     onTap: enabled ? select : null,
-    child: CupertinoButton(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
-      onPressed: enabled ? select : null,
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              action.label,
-              style: TextStyle(
-                color: !enabled
-                    ? CupertinoColors.inactiveGray
-                    : action.destructive
-                    ? CupertinoColors.systemRed.resolveFrom(context)
-                    : CupertinoColors.label.resolveFrom(context),
+    child: GlassResponse(
+      radius: 18,
+      enabled: enabled,
+      child: CupertinoButton(
+        pressedOpacity: 1,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+        onPressed: enabled ? select : null,
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                action.label,
+                style: TextStyle(
+                  color: !enabled
+                      ? CupertinoColors.inactiveGray
+                      : action.destructive
+                      ? CupertinoColors.systemRed.resolveFrom(context)
+                      : CupertinoColors.label.resolveFrom(context),
+                ),
               ),
             ),
-          ),
-          ?action.icon,
-        ],
+            ?action.icon,
+          ],
+        ),
       ),
     ),
   );
@@ -356,7 +383,7 @@ class GlassMenu extends StatelessWidget {
         onTap: actions.isEmpty ? null : open,
         child: GestureDetector(
           onTap: actions.isEmpty ? null : open,
-          child: child,
+          child: GlassResponse(enabled: actions.isNotEmpty, child: child!),
         ),
       );
     }
@@ -402,9 +429,12 @@ class GlassContextMenu extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onLongPress: actions.isEmpty ? null : open,
-        child:
-            child ??
-            GlassContainer(height: 48, child: Center(child: Text(label))),
+        child: GlassResponse(
+          enabled: actions.isNotEmpty,
+          child:
+              child ??
+              GlassContainer(height: 48, child: Center(child: Text(label))),
+        ),
       ),
     );
     if (child != null) return fallback;
@@ -518,6 +548,28 @@ class GlassPresentation extends StatelessWidget {
         },
         fallback: GlassButton(label: label, onPressed: open),
       ),
+    );
+  }
+}
+
+/// The popover expands in place. A sheet settles from the bottom,
+/// while the platform route still manages dismissal and accessibility.
+class _LiquidEntrance extends StatelessWidget {
+  const _LiquidEntrance({required this.child, this.sheet = false});
+  final Widget child;
+  final bool sheet;
+  @override
+  Widget build(BuildContext context) {
+    final animation = ModalRoute.of(context)?.animation;
+    if (animation == null || MediaQuery.disableAnimationsOf(context)) {
+      return child;
+    }
+    return ScaleTransition(
+      alignment: sheet ? Alignment.bottomCenter : Alignment.center,
+      scale: animation
+          .drive(CurveTween(curve: Curves.easeOutBack))
+          .drive(Tween(begin: sheet ? .92 : .78, end: 1.0)),
+      child: child,
     );
   }
 }

@@ -1,7 +1,7 @@
 name: liquid_glass_controls_example
 description: Interactive Liquid Glass component gallery.
 publish_to: none
-version: 1.0.0+3
+version: 1.0.0+4
 
 environment:
   sdk: '>=3.12.0 <4.0.0'

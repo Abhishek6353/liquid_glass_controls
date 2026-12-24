@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/rendering.dart';
 import 'platform.dart';
+import 'liquid.dart';
 import 'theme.dart';
 import 'backdrop_group.dart';
 
@@ -52,39 +53,10 @@ class GlassContainer extends StatelessWidget {
         ],
       ),
     );
-    return interactive ? GlassResponse(child: content) : content;
+    return interactive
+        ? GlassResponse(radius: style.radius, child: content)
+        : content;
   }
-}
-
-class GlassResponse extends StatefulWidget {
-  const GlassResponse({super.key, required this.child});
-  final Widget child;
-  @override
-  State<GlassResponse> createState() => _GlassResponseState();
-}
-
-class _GlassResponseState extends State<GlassResponse> {
-  bool down = false;
-  void _change(bool next) {
-    if (mounted && next != down) setState(() => down = next);
-  }
-
-  @override
-  Widget build(BuildContext context) => Listener(
-    behavior: HitTestBehavior.translucent,
-    onPointerDown: (_) => _change(true),
-    onPointerCancel: (_) => _change(false),
-    onPointerUp: (_) => _change(false),
-    onPointerMove: (e) {
-      if (e.delta.distance > 6) _change(false);
-    },
-    child: AnimatedScale(
-      scale: down && !MediaQuery.disableAnimationsOf(context) ? 1.035 : 1,
-      curve: Curves.easeOutCubic,
-      duration: glassDuration(context, down ? 105 : 225),
-      child: widget.child,
-    ),
-  );
 }
 
 class FlutterGlass extends StatefulWidget {
@@ -116,8 +88,12 @@ class _FlutterGlassState extends State<FlutterGlass> {
   Widget _filtered(BuildContext context, GlassStyle style, Widget overlay) {
     final group = context
         .dependOnInheritedWidgetOfExactType<GlassBackdropScope>();
+    final touch = LiquidLight.of(context);
+    final pressure = touch?.pressure ?? 0;
     final sigma =
-        style.blur * (style.variant == GlassVariant.clear ? 0.18 : 1.0);
+        style.blur *
+        (1 - .42 * pressure) *
+        (style.variant == GlassVariant.clear ? 0.18 : 1.0);
     if (group?.blurOnly != true &&
         style.refraction > 0 &&
         GlassTheme.rendererOf(context) != GlassRenderer.blur &&
@@ -136,7 +112,10 @@ class _FlutterGlassState extends State<FlutterGlass> {
           ..setFloat(2, style.radius)
           ..setFloat(3, style.refraction)
           ..setFloat(4, MediaQuery.devicePixelRatioOf(context))
-          ..setFloat(5, sigma * .38);
+          ..setFloat(5, sigma * .38)
+          ..setFloat(10, pressure)
+          ..setFloat(11, touch?.light.x ?? 0)
+          ..setFloat(12, touch?.light.y ?? 0);
         // Some GLES drivers return an unfiltered image for a composed
         // runtime effect. Blur the clipped backdrop before sampling the lens.
         final lens = _LensBounds(
@@ -195,7 +174,14 @@ class _FlutterGlassState extends State<FlutterGlass> {
           ? 0.56
           : .54,
     );
-    final wash = tint == null ? base : Color.alphaBlend(tint, base);
+    final pressure = LiquidLight.of(context)?.pressure ?? 0;
+    final colorWash = tint == null ? base : Color.alphaBlend(tint, base);
+    final wash = opaque || pressure == 0
+        ? colorWash
+        : colorWash.withValues(
+            alpha:
+                colorWash.a * (1 - pressure * (colorWash.a >= 1 ? .16 : .48)),
+          );
     final overlay = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,

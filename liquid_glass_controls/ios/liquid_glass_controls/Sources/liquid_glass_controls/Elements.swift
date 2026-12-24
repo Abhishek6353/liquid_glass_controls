@@ -29,7 +29,7 @@ extension ControlView {
         }.buttonStyle(.plain).accessibilityLabel(item.string("label"))
           .accessibilityAddTraits(active ? .isSelected : [])
       }
-    }.padding(5).glassEffect()
+    }.padding(5).glassEffect(.regular.interactive())
   }
 
   var toolbar: some View {
@@ -44,7 +44,7 @@ extension ControlView {
           .accessibilityLabel(item.string("label"))
           .foregroundStyle(item.flag("destructive") ? Color.red : Color.primary)
       }
-    }.glassEffect()
+    }.glassEffect(.regular.interactive())
   }
 
   var picker: some View {
@@ -58,7 +58,7 @@ extension ControlView {
       if p.string("kind") == "segments" {
         picker.pickerStyle(.segmented)
       } else {
-        picker.pickerStyle(.menu).padding(.horizontal, 8).frame(minHeight: 44).glassEffect()
+        picker.pickerStyle(.menu).padding(.horizontal, 8).frame(minHeight: 44).glassEffect(.regular.interactive())
       }
     }.tint(tint)
   }
@@ -93,7 +93,7 @@ struct EditableField: View {
           }
           .buttonStyle(.plain).accessibilityLabel("Clear")
         }
-      }.padding(.horizontal, 16).frame(maxHeight: .infinity).glassEffect()
+      }.padding(.horizontal, 16).frame(maxHeight: .infinity).glassEffect(.regular.interactive())
       if search && editing {
         Button("Cancel") {
           editing = false
@@ -162,7 +162,7 @@ struct PresentationControl: View {
         label
       }.buttonStyle(.glass).controlSize(.large).disabled(model.items.isEmpty)
     case "context":
-      label.padding(.vertical, 13).glassEffect().contextMenu { choices }
+      label.padding(.vertical, 13).glassEffect(.regular.interactive()).contextMenu { choices }
     case "popover":
       trigger.popover(isPresented: $presented) {
         details.frame(width: 290, height: 246).presentationCompactAdaptation(.popover)

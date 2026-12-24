@@ -1,6 +1,6 @@
 # Liquid Glass Controls
 
-A Flutter plugin for iOS and Android. Version `0.2.0-beta.1` is a beta candidate. It includes live glass surfaces, buttons, inputs, navigation and overlays. App state, callbacks and routes stay in Dart.
+A Flutter plugin for iOS and Android. Version `0.2.0-beta.2` is a beta candidate. It includes live glass surfaces, buttons, inputs, navigation and overlays. App state, callbacks and routes stay in Dart.
 
 ## Try the gallery
 
@@ -81,7 +81,7 @@ The [showcase](example/lib/main.dart) and [component pages](example/lib/pages.da
 ## Rendering choices
 
 - **Auto** uses the system SwiftUI implementations on iOS 26+ for standard buttons, the switch, slider, picker, segmented picker, text editing, menus and structured sheets and popovers. The alert uses UIKit. Search, grouped actions, toolbars and floating tabs use SwiftUI compositions. The floating tab strip sits above Dart pages. Navigation layout and routing stay in Flutter.
-- **Shader** requests Flutter rendering, including on iOS 26+. A runtime capability check enables the backdrop shader. A clipped Gaussian blur, tint and edge highlights provide the fallback. The switch has its own track shader. It models a light or dark background around the track.
+- **Shader** requests Flutter rendering, including on iOS 26+. A runtime capability check enables the backdrop shader. A clipped Gaussian blur, tint and edge highlights provide the fallback. The switch and slider each have a dedicated track shader. The switch models a light or dark background around the track.
 - **Blur** selects the simplified Flutter path with an opaque switch thumb. The app can set `GlassTheme(reduceTransparency: true, child: ...)` for solid surfaces. High contrast selects solid Flutter surfaces and reduced motion skips package-controlled animations.
 
 Use `GlassTheme` above the navigator for an app-wide choice. The controls inherit the theme. A custom child keeps its Flutter state and gestures over a passive native background where supported. Custom geometry and optical settings can select the Flutter path. The Flutter shader simulates Apple's optics and differs in refraction, edges and motion. The Flutter gallery's interactive group uses a continuous curved outline that separates into individual lenses at wide spacing.
@@ -98,6 +98,12 @@ GlassButton.custom(
 ```
 
 Supply a Flutter text controller or focus node for precise selection, focus, composition or programmatic edits. This keeps the input in Flutter. The native field owns its text between edits and sends changes and submissions to Dart. Native controls that need immediate press or drag feedback reserve gestures starting inside their bounds. Begin a parent scroll outside those controls.
+
+## Press and drag
+
+The Flutter renderer uses the switch’s expansion and release timing across the controls. Press a button and move slightly to steer its highlights. Hold a slider thumb to see the track bend through it. Drag across a tab bar or segmented control to preview a choice, then lift to select. Canceling a drag leaves the previous selection in place. Fields keep text and the caret stationary while the border responds. Native controls retain their system gestures.
+
+For an interactive custom surface, use `GlassContainer(interactive: true, child: ...)`. It observes pointer events without taking over the child’s gestures. Standard buttons handle this automatically. Leave passive panels at their default. Reduced motion disables expansion and travel, while reduced transparency and high contrast keep controls solid.
 
 ## Performance on Android
 

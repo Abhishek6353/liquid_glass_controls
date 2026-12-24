@@ -17,7 +17,7 @@ if grep -Ei '\.(jpe?g|apk|ipa|zip|aab|p12|jks|mobileprovision)|local\.properties
   echo 'Unexpected private asset, build output or signing file in package.' >&2
   exit 1
 fi
-for file in glass.frag switch.frag Package.swift liquid_glass_controls.podspec PrivacyInfo.xcprivacy gallery_artwork.dart FLUTTER_LICENSE LICENSE; do
+for file in glass.frag switch.frag slider.frag Package.swift liquid_glass_controls.podspec PrivacyInfo.xcprivacy gallery_artwork.dart FLUTTER_LICENSE LICENSE; do
   grep -Fq "$file (" "$scratch/archive.txt" || { echo "Missing $file" >&2; exit 1; }
 done
 

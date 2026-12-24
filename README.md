@@ -35,6 +35,6 @@ For reproducible builds, replace `main` with a commit SHA. The [package guide](l
 
 ## Status and license
 
-Version `0.2.0-beta.1` is a private beta candidate. Upload to pub.dev is disabled while device checks and SwiftUI comparisons continue. This independent project has no affiliation with Apple.
+Version `0.2.0-beta.2` is a private beta candidate. Upload to pub.dev is disabled while device checks and SwiftUI comparisons continue. This independent project has no affiliation with Apple.
 
 The original source code is available under the [MIT license](LICENSE). [Example asset credits](liquid_glass_controls/example/README.md) and the [Flutter license](liquid_glass_controls/example/assets/FLUTTER_LICENSE) accompany the demo.

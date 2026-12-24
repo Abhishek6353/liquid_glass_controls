@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'platform.dart';
 import 'group.dart';
+import 'liquid.dart';
 import 'surface.dart';
 import 'theme.dart';
 
@@ -99,6 +100,7 @@ class GlassButton extends StatelessWidget {
       enabled: onPressed != null,
       action: onPressed,
       label: semanticLabel ?? title,
+      radius: style.radius,
       child: GlassContainer(
         height: h,
         width: title != null ? double.infinity : width,
@@ -157,11 +159,15 @@ class ButtonFace extends StatelessWidget {
     required this.enabled,
     this.label,
     this.selected,
+    this.radius = 1000,
+    this.respond = true,
   });
   final VoidCallback? action;
   final bool enabled;
   final String? label;
   final bool? selected;
+  final double radius;
+  final bool respond;
   final Widget child;
   @override
   Widget build(BuildContext context) => Semantics(
@@ -176,10 +182,12 @@ class ButtonFace extends StatelessWidget {
       padding: EdgeInsets.zero,
       minimumSize: Size.zero,
       onPressed: action,
-      pressedOpacity: .78,
+      pressedOpacity: 1,
       child: Opacity(
         opacity: enabled ? 1 : .45,
-        child: enabled ? GlassResponse(child: child) : child,
+        child: respond
+            ? GlassResponse(enabled: enabled, radius: radius, child: child)
+            : child,
       ),
     ),
   );

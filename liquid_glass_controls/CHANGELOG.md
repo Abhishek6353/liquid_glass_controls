@@ -1,3 +1,10 @@
+## 0.2.0-beta.2
+
+* Added switch-style expansion, directional highlights and release feedback to interactive Flutter controls and overlay actions.
+* Added a dedicated refracting slider thumb and a draggable selection lens for tabs and segmented controls.
+* Enabled native interactive glass on more SwiftUI surfaces. Kept the original switch implementation.
+* Added gesture regression tests and a consuming-app check for the new slider shader.
+
 ## 0.2.0-beta.1
 
 * Added `GlassBackdropGroup` to share blur across non-overlapping controls. In Android Auto mode the group can drop refraction when raster frames repeatedly miss their budget.

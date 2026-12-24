@@ -131,24 +131,15 @@ class _HomeState extends State<Home> {
               child: Row(
                 children: [
                   Expanded(
-                    child: GlassContainer(
-                      height: 48,
-                      style: const GlassStyle(radius: 26),
-                      padding: const EdgeInsets.all(4),
-                      child: CupertinoSlidingSegmentedControl<GlassRenderer>(
-                        key: const ValueKey('renderer'),
-                        groupValue: mode,
-                        backgroundColor: const Color(0x00000000),
-                        padding: EdgeInsets.zero,
-                        children: const {
-                          GlassRenderer.automatic: Text('Auto'),
-                          GlassRenderer.flutter: Text('Shader'),
-                          GlassRenderer.blur: Text('Blur'),
-                        },
-                        onValueChanged: (v) {
-                          if (v != null) widget.onMode(v);
-                        },
-                      ),
+                    child: GlassSegmentedControl<GlassRenderer>(
+                      key: const ValueKey('renderer'),
+                      value: mode,
+                      options: const [
+                        GlassOption(GlassRenderer.automatic, 'Auto'),
+                        GlassOption(GlassRenderer.flutter, 'Shader'),
+                        GlassOption(GlassRenderer.blur, 'Blur'),
+                      ],
+                      onChanged: widget.onMode,
                     ),
                   ),
                   const SizedBox(width: 10),

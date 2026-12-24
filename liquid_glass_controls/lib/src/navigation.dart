@@ -3,6 +3,7 @@ import 'platform.dart';
 import 'theme.dart';
 import 'buttons.dart';
 import 'surface.dart';
+import 'selection.dart';
 
 @immutable
 class GlassTab {
@@ -69,79 +70,53 @@ class GlassTabBar extends StatelessWidget {
         fallback: GlassContainer(
           style: const GlassStyle(radius: 1000),
           padding: const EdgeInsets.all(5),
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final w = box.maxWidth / n;
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  AnimatedPositionedDirectional(
-                    start: index * w,
-                    width: w,
-                    top: 0,
-                    bottom: 0,
-                    curve: Curves.easeOutCubic,
-                    duration: glassDuration(context),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: glassDark(context)
-                            ? const Color(0x30ffffff)
-                            : const Color(0x14000000),
-                        borderRadius: BorderRadius.circular(100),
+          child: LiquidSelection(
+            index: index,
+            enabled: List.filled(n, true),
+            onSelect: choose,
+            children: [
+              for (int i = 0; i < n; i++)
+                Expanded(
+                  child: ButtonFace(
+                    respond: false,
+                    label: tabs[i].label,
+                    enabled: true,
+                    action: () => choose(i),
+                    selected: i == index,
+                    child: SizedBox.expand(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconTheme.merge(
+                            data: IconThemeData(
+                              size: 23,
+                              color: i == index
+                                  ? accent
+                                  : CupertinoColors.label.resolveFrom(context),
+                            ),
+                            child: i == index
+                                ? (tabs[i].selectedIcon ?? tabs[i].icon)
+                                : tabs[i].icon,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            tabs[i].label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: i == index
+                                  ? accent
+                                  : CupertinoColors.label.resolveFrom(context),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  Row(
-                    children: [
-                      for (int i = 0; i < n; i++)
-                        Expanded(
-                          child: ButtonFace(
-                            label: tabs[i].label,
-                            enabled: true,
-                            action: () => choose(i),
-                            selected: i == index,
-                            child: SizedBox.expand(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  IconTheme.merge(
-                                    data: IconThemeData(
-                                      size: 23,
-                                      color: i == index
-                                          ? accent
-                                          : CupertinoColors.label.resolveFrom(
-                                              context,
-                                            ),
-                                    ),
-                                    child: i == index
-                                        ? (tabs[i].selectedIcon ?? tabs[i].icon)
-                                        : tabs[i].icon,
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    tabs[i].label,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w600,
-                                      color: i == index
-                                          ? accent
-                                          : CupertinoColors.label.resolveFrom(
-                                              context,
-                                            ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ],
-              );
-            },
+                ),
+            ],
           ),
         ),
       ),

@@ -1,4 +1,10 @@
-# Beta verification for 0.2.0-beta.1
+# Beta verification for 0.2.0-beta.2
+
+The 24 December 2026 build adds switch-style press feedback, a slider shader and draggable tab and segment previews. This private candidate passed all 35 package and 7 gallery tests, formatting, static analysis and the publication dry run (91 KB, zero warnings). The iOS simulator build and Android ARM release APK both include all three shaders.
+
+On an Android 16 emulator the gallery showed the new pressed surfaces, magnified slider track and moving selection lens. A menu selection returned Saved. The emulator initially displayed Android system process delays while the build ran. Use these captures for appearance only. Timing and physical device results below apply to beta.1. The new gestures still need physical device testing. The SwiftUI controls use system feedback, so the gestures can differ from Flutter.
+
+## Previous results for 0.2.0-beta.1
 
 **Private candidate.** The package and gallery pass the automated Flutter checks. Physical iOS, screen readers and the full SwiftUI comparison are still open. Keep `publish_to: none` in the working package.
 

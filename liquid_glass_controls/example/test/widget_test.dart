@@ -24,7 +24,7 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  for (final name in ['switch', 'glass']) {
+  for (final name in ['switch', 'slider', 'glass']) {
     testWidgets('consuming app bundles the $name shader', (tester) async {
       final shader = await tester.runAsync(() async {
         final p = await ui.FragmentProgram.fromAsset(

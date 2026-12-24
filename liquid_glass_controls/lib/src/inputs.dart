@@ -3,6 +3,8 @@ import 'theme.dart';
 import 'platform.dart';
 import 'surface.dart';
 import 'buttons.dart';
+import 'liquid.dart';
+import 'selection.dart';
 
 @immutable
 class GlassOption<T extends Object> {
@@ -55,28 +57,50 @@ class GlassSegmentedControl<T extends Object> extends StatelessWidget {
             choose(options[i].value);
           }
         },
-        fallback: Center(
-          child: SizedBox(
-            width: double.infinity,
-            child: CupertinoSlidingSegmentedControl<T>(
-              groupValue: value,
-              children: {
-                for (final o in options)
-                  o.value: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    child: Text(
-                      o.label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+        fallback: GlassContainer(
+          style: GlassStyle(
+            radius: 18,
+            shadow: false,
+            tint: CupertinoColors.systemGrey4
+                .resolveFrom(context)
+                .withValues(alpha: .50),
+          ),
+          padding: const EdgeInsets.all(4),
+          child: LiquidSelection(
+            index: index,
+            segmented: true,
+            enabled: [for (final o in options) o.enabled && onChanged != null],
+            onSelect: (i) => choose(options[i].value),
+            children: [
+              for (final o in options)
+                Expanded(
+                  child: ButtonFace(
+                    enabled: o.enabled && onChanged != null,
+                    respond: false,
+                    selected: o.value == value,
+                    label: o.label,
+                    action: o.enabled && onChanged != null
+                        ? () => choose(o.value)
+                        : null,
+                    child: SizedBox.expand(
+                      child: Center(
+                        child: Text(
+                          o.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: o.value == value
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                            color: CupertinoColors.label.resolveFrom(context),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-              },
-              disabledChildren: {
-                for (final o in options)
-                  if (!o.enabled || onChanged == null) o.value,
-              },
-              onValueChanged: choose,
-            ),
+                ),
+            ],
           ),
         ),
       ),
@@ -121,7 +145,9 @@ class GlassPicker<T extends Object> extends StatelessWidget {
                 CupertinoActionSheetAction(
                   isDefaultAction: i == index,
                   onPressed: () => Navigator.pop(ctx, i),
-                  child: Text(options[i].label),
+                  child: GlassResponse(
+                    child: Center(child: Text(options[i].label)),
+                  ),
                 )
               else
                 Semantics(
@@ -139,7 +165,11 @@ class GlassPicker<T extends Object> extends StatelessWidget {
           ],
           cancelButton: CupertinoActionSheetAction(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(CupertinoLocalizations.of(ctx).cancelButtonLabel),
+            child: GlassResponse(
+              child: Center(
+                child: Text(CupertinoLocalizations.of(ctx).cancelButtonLabel),
+              ),
+            ),
           ),
         ),
       );
@@ -265,33 +295,39 @@ class _GlassTextFieldState extends State<GlassTextField> {
   @override
   Widget build(BuildContext context) {
     final search = widget.search;
-    final field = GlassContainer(
-      style: const GlassStyle(radius: 1000),
-      height: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: CupertinoTextField(
-        controller: _controller,
-        focusNode: _node,
-        autofocus: widget.autofocus,
-        enabled: widget.enabled,
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 3),
-        decoration: null,
-        placeholder: widget.placeholder,
-        obscureText: widget.obscureText,
-        prefix: search
-            ? const Icon(
-                CupertinoIcons.search,
-                size: 20,
-                color: CupertinoColors.secondaryLabel,
-              )
-            : widget.prefix,
-        suffix: widget.suffix,
-        clearButtonMode: widget.suffix != null
-            ? OverlayVisibilityMode.never
-            : OverlayVisibilityMode.editing,
-        onChanged: widget.onChanged,
-        onSubmitted: widget.onSubmitted,
-        textInputAction: search ? TextInputAction.search : TextInputAction.done,
+    final field = GlassResponse(
+      stable: true,
+      enabled: widget.enabled,
+      child: GlassContainer(
+        style: const GlassStyle(radius: 1000),
+        height: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: CupertinoTextField(
+          controller: _controller,
+          focusNode: _node,
+          autofocus: widget.autofocus,
+          enabled: widget.enabled,
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 3),
+          decoration: null,
+          placeholder: widget.placeholder,
+          obscureText: widget.obscureText,
+          prefix: search
+              ? const Icon(
+                  CupertinoIcons.search,
+                  size: 20,
+                  color: CupertinoColors.secondaryLabel,
+                )
+              : widget.prefix,
+          suffix: widget.suffix,
+          clearButtonMode: widget.suffix != null
+              ? OverlayVisibilityMode.never
+              : OverlayVisibilityMode.editing,
+          onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
+          textInputAction: search
+              ? TextInputAction.search
+              : TextInputAction.done,
+        ),
       ),
     );
     return SizedBox(
@@ -336,8 +372,12 @@ class _GlassTextFieldState extends State<GlassTextField> {
                       CupertinoButton(
                         padding: const EdgeInsetsDirectional.only(start: 10),
                         onPressed: _cancel,
-                        child: Text(
-                          CupertinoLocalizations.of(context).cancelButtonLabel,
+                        child: GlassResponse(
+                          child: Text(
+                            CupertinoLocalizations.of(
+                              context,
+                            ).cancelButtonLabel,
+                          ),
                         ),
                       ),
                   ],
