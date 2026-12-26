@@ -1,33 +1,36 @@
 # Liquid Glass Controls
 
-A Flutter plugin for iOS and Android. Version `0.2.0-beta.2` is a beta candidate. It includes live glass surfaces, buttons, inputs, navigation and overlays. App state, callbacks and routes stay in Dart.
+A Flutter plugin for touch-responsive glass controls on iOS and Android. Use a native SwiftUI control where available, or let Flutter render the lens, highlights, and motion. Both paths expose the same Dart widget API.
 
-## Try the gallery
+![Switch press and drag on an iPhone 14 and Samsung Galaxy S24](doc/switch-comparison.gif)
 
-Use Flutter 3.44+ and Dart 3.12+. This candidate was built with Flutter 3.47.2. The iOS target starts at 15.0 and requires Xcode 26 or later to compile the SwiftUI sources. Android targets API 24 and later. Android API 24 has been checked on an emulator. The iOS 15 minimum is unverified.
+*Physical-device recordings of the Notifications switch. On the left, iOS hosts a SwiftUI toggle. On the right, Flutter renders the switch on Android.*
 
-```sh
-flutter pub get
-cd example
-flutter pub get
-flutter run
-```
+[Components](#components) · [Rendering modes](#rendering-modes) · [Run the gallery](#run-the-gallery) · [Changelog](CHANGELOG.md)
 
-**Showcase** puts controls over moving landscapes. The repository also includes optional comparison photos, which are excluded from the pub archive. Tap Play, drag the slider, collapse the action group, or tap the avatar. **Controls** includes the switch comparison, inputs, tint variants and reduced transparency. **Overlays** includes structured and custom presentations.
+## Installation
 
-## Add the local dependency
-
-The beta candidate is unpublished. Place the package beside your app and add this dependency to the app's pubspec. Run `flutter pub get` and rebuild the app. The shaders are declared by the package.
+Version `0.2.0-beta.2` is a private beta candidate. To use it before publication on pub.dev, clone the repository and point your app’s `pubspec.yaml` at the directory containing the plugin’s own `pubspec.yaml`. For example, if the repository and your app are siblings:
 
 ```yaml
 dependencies:
   liquid_glass_controls:
-    path: ../liquid_glass_controls
+    path: ../liquid_glass_controls/liquid_glass_controls
 ```
+
+Run `flutter pub get` and rebuild your app. The package declares its shaders. For a Git dependency, see the [repository installation instructions](https://github.com/Abhishek6353/liquid_glass_controls#install-the-private-beta).
+
+**Requirements:** Flutter 3.44+, Dart 3.12+ within the Dart 3 series, and Android API 24+ or iOS 15+. Building for iOS requires Xcode 26+. The minimum iOS 15 target still needs device verification.
+
+## Quick start
+
+This complete example shows a labeled switch. The parent owns the value and updates it when a tap or drag completes.
 
 ```dart
 import 'package:flutter/cupertino.dart';
 import 'package:liquid_glass_controls/liquid_glass_controls.dart';
+
+void main() => runApp(const CupertinoApp(home: Preferences()));
 
 class Preferences extends StatefulWidget {
   const Preferences({super.key});
@@ -37,34 +40,30 @@ class Preferences extends StatefulWidget {
 }
 
 class _PreferencesState extends State<Preferences> {
-  bool notifications = true;
-  double volume = .48;
+  bool notificationsEnabled = true;
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      GlassSwitch(
-        value: notifications,
-        semanticLabel: 'Notifications',
-        onChanged: (v) => setState(() => notifications = v),
+  Widget build(BuildContext context) {
+    return CupertinoPageScaffold(
+      child: Center(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const ExcludeSemantics(child: Text('Notifications')),
+            GlassSwitch(
+              value: notificationsEnabled,
+              semanticLabel: 'Notifications',
+              onChanged: (value) => setState(() => notificationsEnabled = value),
+            ),
+          ],
+        ),
       ),
-      GlassSlider(
-        semanticLabel: 'Volume',
-        value: volume,
-        onChanged: (v) => setState(() => volume = v),
-      ),
-      GlassButton(
-        label: 'Done',
-        prominent: true,
-        onPressed: () => Navigator.maybePop(context),
-      ),
-    ],
-  );
+    );
+  }
 }
 ```
 
-Use a CupertinoApp or another app with Cupertino localizations. Let the switch occupy 87 × 52 logical pixels so its 63 × 28 track has room for the expanding thumb. Give bars and sliders a bounded width. Set the relevant action callback to null to disable a control.
+Use a `CupertinoApp` or provide Cupertino localizations in your app. Allow 87 × 52 logical pixels for the switch so the thumb has room to expand around its 63 × 28 track. Give sliders and bars a bounded width. Set `onChanged` to `null` to disable the switch.
 
 ## Components
 
@@ -78,7 +77,7 @@ Use a CupertinoApp or another app with Cupertino localizations. Let the switch o
 
 The [showcase](example/lib/main.dart) and [component pages](example/lib/pages.dart) exercise these APIs. Give each option a unique value and keep the selection among the options. Supply both an icon widget and an SF Symbol name for native icon actions. Supplying a custom widget without a system symbol keeps that widget in Flutter.
 
-## Rendering choices
+## Rendering modes
 
 - **Auto** uses the system SwiftUI implementations on iOS 26+ for standard buttons, the switch, slider, picker, segmented picker, text editing, menus and structured sheets and popovers. The alert uses UIKit. Search, grouped actions, toolbars and floating tabs use SwiftUI compositions. The floating tab strip sits above Dart pages. Navigation layout and routing stay in Flutter.
 - **Shader** requests Flutter rendering, including on iOS 26+. A runtime capability check enables the backdrop shader. A clipped Gaussian blur, tint and edge highlights provide the fallback. The switch and slider each have a dedicated track shader. The switch models a light or dark background around the track.
@@ -99,7 +98,7 @@ GlassButton.custom(
 
 Supply a Flutter text controller or focus node for precise selection, focus, composition or programmatic edits. This keeps the input in Flutter. The native field owns its text between edits and sends changes and submissions to Dart. Native controls that need immediate press or drag feedback reserve gestures starting inside their bounds. Begin a parent scroll outside those controls.
 
-## Press and drag
+## Touch and accessibility
 
 The Flutter renderer uses the switch’s expansion and release timing across the controls. Press a button and move slightly to steer its highlights. Hold a slider thumb to see the track bend through it. Drag across a tab bar or segmented control to preview a choice, then lift to select. Canceling a drag leaves the previous selection in place. Fields keep text and the caret stationary while the border responds. Native controls retain their system gestures.
 
@@ -128,9 +127,21 @@ In Android profile and release builds, Auto can switch a group from surface refr
 
 Use `GlassPresentation.sheet` and `GlassPresentation.popover` for a title, message and actions. For live Flutter content, call `showGlassSheet<T>` or `showGlassPopover<T>` and return a result with `Navigator.pop(context, result)`. Use the invoking widget's context to anchor a popover. Attach the supplied scroll controller to a sheet's primary list. Flutter presentations use Flutter routes and can differ in transition, position and dismissal from the system versions. The Flutter picker uses an action sheet. The confirmation helper returns true only when the user confirms.
 
+## Run the gallery
+
+From the package directory:
+
+```sh
+cd example
+flutter pub get
+flutter run
+```
+
+**Showcase** places controls over moving backgrounds. **Controls** lets you try the inputs, compare switches, and change transparency. **Overlays** demonstrates menus, sheets, popovers, and alerts. Use the renderer selector to compare Auto, Shader, and Blur on the same device.
+
 ## Verification
 
-Run `flutter analyze` and `flutter test` here, then `flutter test` in the example. The gallery has been exercised on an iOS 26.5 simulator, an Android 12 phone and an Android 7.0 emulator. Physical iOS, older iOS releases, screen readers and component-by-component visual parity remain under review.
+From the package directory, run `flutter analyze` and `flutter test`. Run `flutter test` again from `example/` for gallery coverage. The gallery has been exercised on an iPhone 14, a Galaxy S24, an iOS 26.5 simulator, and an Android API 24 emulator. Screen-reader testing and component-by-component SwiftUI comparisons are ongoing.
 
 ## License
 

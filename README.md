@@ -1,14 +1,16 @@
-# Liquid Glass Controls for Flutter
+# Liquid Glass Controls
 
-A Flutter plugin for iOS and Android with buttons, inputs, floating navigation, menus and custom glass surfaces. It uses native SwiftUI controls where supported on iOS 26+, Flutter shaders on other supported devices and a blur fallback. Flutter owns your app state and routes.
+A Flutter UI library for iOS and Android. Build switches, sliders, floating tabs, and menus that respond to a press or drag. Supported controls use SwiftUI on iOS 26+. On Android and earlier iOS versions, Flutter draws the glass. Your app owns the state, callbacks, and routes.
 
-[API and examples](liquid_glass_controls/README.md) · [SwiftUI reference](reference/README.md) · [Beta checks](verification/BETA.md) · [Comparison results](verification/CHECKS.md)
+![A switch being held and dragged on an iPhone 14 and a Samsung Galaxy S24](liquid_glass_controls/doc/switch-comparison.gif)
 
-![Android gallery showing the showcase, controls and overlay examples](verification/gallery/gallery.png)
+*The same `GlassSwitch` widget running on two physical phones.*
 
-## Run the gallery
+[Package guide](liquid_glass_controls/README.md) · [Gallery source](liquid_glass_controls/example/lib/main.dart) · [Changelog](liquid_glass_controls/CHANGELOG.md) · [MIT license](LICENSE)
 
-Use Flutter 3.44+ and Dart 3.12+. iOS builds require Xcode 26+. The project targets iOS 15+ and Android API 24+. The gallery ran on an Android API 24 emulator. Testing on iOS 15 is still pending.
+## Try the gallery
+
+From the repository root, run the example on an iOS or Android device.
 
 ```sh
 cd liquid_glass_controls/example
@@ -16,11 +18,13 @@ flutter pub get
 flutter run
 ```
 
-Try Play over the moving photos, drag the slider or open the Overlays tab. The Auto, Shader and Blur selector lets you compare rendering modes. The moon button switches appearance. Scroll to the bottom of Controls to compare switches.
+Open **Controls** and hold the Notifications switch, then drag the Volume slider to see the track through the lens. Open **Overlays** to try a menu, popover, or sheet. Use the renderer selector at the top to compare Auto, Shader, and Blur.
 
-## Use the private beta
+## Install the private beta
 
-The package lives in the `liquid_glass_controls` subdirectory. With read access to this repository and Git authenticated for GitHub, add this to your app's `pubspec.yaml` and run `flutter pub get`.
+**Current candidate:** `0.2.0-beta.2`. The package is available from this repository to developers with read access. Publication to pub.dev is pending.
+
+Add the dependency to your app’s `pubspec.yaml`, then run `flutter pub get`. Use a commit SHA in place of `main` to pin a build.
 
 ```yaml
 dependencies:
@@ -31,10 +35,38 @@ dependencies:
       path: liquid_glass_controls
 ```
 
-For reproducible builds, replace `main` with a commit SHA. The [package guide](liquid_glass_controls/README.md) also covers local installation.
+Import the package and bind a switch to a boolean in your widget’s state.
 
-## Status and license
+```dart
+import 'package:liquid_glass_controls/liquid_glass_controls.dart';
 
-Version `0.2.0-beta.2` is a private beta candidate. Upload to pub.dev is disabled while device checks and SwiftUI comparisons continue. This independent project has no affiliation with Apple.
+// Inside a State object's build method:
+return GlassSwitch(
+  value: notificationsEnabled,
+  semanticLabel: 'Notifications',
+  onChanged: (value) => setState(() => notificationsEnabled = value),
+);
+```
 
-The original source code is available under the [MIT license](LICENSE). [Example asset credits](liquid_glass_controls/example/README.md) and the [Flutter license](liquid_glass_controls/example/assets/FLUTTER_LICENSE) accompany the demo.
+## Components
+
+| Area | Included controls |
+| --- | --- |
+| Actions and inputs | Buttons, icon buttons, switches, sliders, segmented controls, pickers, text fields |
+| Navigation | Floating tab bars, navigation bars, toolbars, search bars |
+| Overlays | Menus, context menus, popovers, sheets, confirmation alerts |
+| Custom surfaces | Glass containers, grouped controls, configurable tint, radius, and refraction |
+
+## Compatibility
+
+| Target | Requirements |
+| --- | --- |
+| Flutter | Flutter 3.44+ and Dart 3.12+ within the Dart 3 series |
+| iOS | Deployment target 15.0+, built with Xcode 26+. Native glass requires iOS 26+ |
+| Android | API 24+. Uses Flutter shaders with a blur fallback |
+
+The gallery has run on an iPhone 14 and a Galaxy S24. The minimum iOS 15 target still needs device verification. For per-control differences and test coverage, see the [SwiftUI comparison results](verification/CHECKS.md) and [beta checks](verification/BETA.md).
+
+## License
+
+The original library code is licensed under [MIT](LICENSE). Gallery photographs have [separate credits](liquid_glass_controls/example/README.md#example-asset-credits). Liquid Glass Controls is an independent project.
