@@ -2,9 +2,11 @@
 
 A Flutter UI library for iOS and Android. Build switches, sliders, floating tabs, and menus that respond to a press or drag. Supported controls use SwiftUI on iOS 26+. On Android and earlier iOS versions, Flutter draws the glass. Your app owns the state, callbacks, and routes.
 
-## Samsung Galaxy S24 demo
+## Device demos
 
-![Notifications switch and volume slider running on a Samsung Galaxy S24](liquid_glass_controls/doc/galaxy-s24.webp)
+| Samsung Galaxy S24 · Flutter | iPhone 14 · SwiftUI |
+| :---: | :---: |
+| ![Switch and volume slider on the Galaxy S24](liquid_glass_controls/doc/galaxy-s24.webp) | ![Switch and volume slider on the iPhone 14](liquid_glass_controls/doc/iphone-14.webp) |
 
 [Package guide](liquid_glass_controls/README.md) · [Gallery source](liquid_glass_controls/example/lib/main.dart) · [Changelog](liquid_glass_controls/CHANGELOG.md) · [MIT license](LICENSE)
 
