@@ -2,13 +2,9 @@
 
 A Flutter plugin for touch-responsive glass controls on iOS and Android. Use a native SwiftUI control where available, or let Flutter render the lens, highlights, and motion. Both paths expose the same Dart widget API.
 
-## Device demos
+## Samsung Galaxy S24 demo
 
-[Watch the Samsung Galaxy S24 screen recording on Google Drive](https://drive.google.com/file/d/1kUgv0C3UFEEt697CVDzsLTp1_arMLUII/view?usp=sharing)
-
-![Switch press and drag on an iPhone 14 and Samsung Galaxy S24](doc/switch-comparison.gif)
-
-*Physical-device recordings of the Notifications switch. On the left, iOS hosts a SwiftUI toggle. On the right, Flutter renders the switch on Android.*
+![Notifications switch and volume slider running on a Samsung Galaxy S24](doc/galaxy-s24.webp)
 
 [Components](#components) · [Rendering modes](#rendering-modes) · [Run the gallery](#run-the-gallery) · [Changelog](CHANGELOG.md)
 
