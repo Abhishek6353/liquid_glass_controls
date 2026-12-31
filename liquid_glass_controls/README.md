@@ -4,16 +4,10 @@ A Flutter plugin for touch-responsive glass controls on iOS and Android. Use a n
 
 ## Device demos
 
-<table>
-  <tr>
-    <th>Samsung Galaxy S24 · Flutter</th>
-    <th>iPhone 14 · SwiftUI</th>
-  </tr>
-  <tr>
-    <td><video src="https://github.com/user-attachments/assets/7208bc53-f063-41f1-8294-72fb70e0b031" controls aria-label="Galaxy S24 demo"></video></td>
-    <td><video src="https://github.com/user-attachments/assets/e09e9ef8-5b21-40c7-a813-c8662bd4ff04" controls aria-label="iPhone 14 demo"></video></td>
-  </tr>
-</table>
+| Samsung Galaxy S24 · Flutter | iPhone 14 · SwiftUI |
+| :---: | :---: |
+| ![Full Liquid Glass Controls gallery demo on the Galaxy S24](../docs/demos/android-full.webp) | ![Full Liquid Glass Controls gallery demo on the iPhone 14](../docs/demos/ios-full.webp) |
+| [Android MP4](../docs/demos/android.mp4) | [iPhone MP4](../docs/demos/ios.mp4) |
 
 [Components](#components) · [Rendering modes](#rendering-modes) · [Run the gallery](#run-the-gallery) · [Changelog](CHANGELOG.md)
 
