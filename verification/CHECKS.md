@@ -15,11 +15,11 @@ flutter test
 
 The 18 package and 5 example tests passed on Flutter 3.47.2. The two [iOS UI tests](../reference/ios/GlassChecks.swift) passed on an iPhone 17 Pro simulator running iOS 26.5. They cover the gallery and the native Notifications and Volume controls. See the [reference project](../reference/README.md) to repeat the iOS checks. Android captures use an Android 16 arm64 emulator.
 
-- [Showcase comparison](gallery/reference.png) and [input comparison](gallery/controls.png) show SwiftUI, Flutter on iOS, and Flutter on Android. The Flutter tab strip is wider and the playback controls sit higher. The Android renderer approximates the native refraction and motion.
-- The isolated switch sheets in [light](comparison-light.png) and [dark](comparison-dark.png) show standalone SwiftUI, SwiftUI hosted in Flutter, and the Flutter shader. The resting tracks each measured 63 × 28 points. The shader shows different edge colors and shadows during a hold.
-- For the Android switch see [light](android-light.png) and [dark](android-dark.png). One earlier iOS coordinate tap left the switch on. The separate test that locates Notifications by label verified both transitions.
+- The showcase and input comparisons covered SwiftUI, Flutter on iOS, and Flutter on Android. The Flutter tab strip is wider and the playback controls sit higher. The Android renderer approximates the native refraction and motion.
+- The isolated switch comparison in light and dark modes covered standalone SwiftUI, SwiftUI hosted in Flutter, and the Flutter shader. The resting tracks each measured 63 × 28 points. The shader shows different edge colors and shadows during a hold.
+- One earlier iOS coordinate tap left the switch on. The separate test that locates Notifications by label verified both transitions.
 
-The full local verification archive includes raw recordings, reports and per-device captures. The optional `tooling/render.sh` script needs those original recordings. To measure the included switch sheets on macOS, run `xcrun swift tooling/Measure.swift comparison-light.png comparison-dark.png` from this directory.
+The full local verification archive includes raw recordings, reports and per-device captures. The optional `tooling/render.sh` script needs those original recordings. To measure the regenerated switch sheets on macOS, run `xcrun swift tooling/Measure.swift comparison-light.png comparison-dark.png` from this directory.
 
 ## Original release checklist for 0.2.0-dev.1
 

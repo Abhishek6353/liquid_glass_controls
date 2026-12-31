@@ -44,13 +44,16 @@ struct MotionReference: View {
   @State private var position = ScrollPosition(edge: .top)
   @State private var offset: CGFloat = 0
   @Namespace private var group
-  let photos = ["coast", "bay_bridge", "boston", "embarcadero"]
-  func photo(_ index: Int, _ w: CGFloat, _ h: CGFloat) -> some View {
-    Image(
-      uiImage: UIImage(
-        contentsOfFile: Bundle.main.path(forResource: photos[index % 4], ofType: "jpg")!)!
-    )
-    .resizable().scaledToFill().frame(width: w, height: h).clipped().accessibilityHidden(true)
+  func backdrop(_ index: Int, _ width: CGFloat, _ height: CGFloat) -> some View {
+    let hue = [0.57, 0.70, 0.06, 0.46][index % 4]
+    return LinearGradient(
+      colors: [
+        Color(hue: hue, saturation: 0.76, brightness: 0.32),
+        Color(hue: hue, saturation: 0.33, brightness: 0.90),
+        Color(hue: hue, saturation: 0.81, brightness: 0.45),
+      ],
+      startPoint: .topLeading, endPoint: .bottomTrailing
+    ).frame(width: width, height: height).accessibilityHidden(true)
   }
   var body: some View {
     GeometryReader { bounds in
@@ -59,11 +62,11 @@ struct MotionReference: View {
       ZStack {
         ScrollView {
           LazyVStack(spacing: 0) {
-            photo(0, width, height)
+            backdrop(0, width, height)
             ForEach(1..<12) { i in
               HStack(spacing: 0) {
-                photo(i, width * 0.6, height * 0.48)
-                photo(i + 1, width * 0.4, height * 0.48)
+                backdrop(i, width * 0.6, height * 0.48)
+                backdrop(i + 1, width * 0.4, height * 0.48)
               }
             }
           }
@@ -85,7 +88,7 @@ struct MotionReference: View {
         ).ignoresSafeArea().allowsHitTesting(false)
         VStack(alignment: .leading, spacing: 5) {
           Text("Liquid Glass").font(.system(size: 39, weight: .bold)).tracking(-1.5)
-          Text(playing ? "Moving through the gallery" : "Scroll the photos or press play.").font(
+          Text(playing ? "Moving through the gallery" : "Scroll the gallery or press play.").font(
             .system(size: 16))
           Spacer()
         }.foregroundStyle(.white).frame(maxWidth: .infinity, alignment: .leading)
@@ -112,7 +115,7 @@ struct MotionReference: View {
                       width: 48, height: 48)
                   }.buttonStyle(.plain).glassEffect(.regular.interactive(), in: .circle)
                     .glassEffectID(i, in: group)
-                    .accessibilityLabel(["Collapse", "Save", "Next photo"][i])
+                    .accessibilityLabel(["Collapse", "Save", "Next backdrop"][i])
                 }
               }
             }

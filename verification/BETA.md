@@ -24,7 +24,7 @@ Run `verification/tooling/check_beta.sh` from the repository root. It copies fil
 | iOS release build | `flutter build ios --release --no-codesign` produced an unsigned app with iOS 15.0 as its deployment target. No physical iOS installation. |
 | Android release build | Verified the APK signature, API 24 minimum, both ARM architectures, both shaders and the absence of JPEGs. The test build uses debug signing and a separate application ID ending in `.betaqa`. |
 
-The repository and standalone SwiftUI comparison use the same photos. The pub archive leaves those out. The example draws local landscapes without downloading assets. The private GitHub link in the pubspec will be inaccessible to outside readers. Provide public support information before the public release without changing repository visibility.
+These measurements used the original photo-based gallery. The Flutter example now draws local landscapes offline, and the SwiftUI reference uses generated gradient backdrops.
 
 ## Android
 

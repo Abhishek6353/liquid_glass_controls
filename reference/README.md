@@ -1,8 +1,8 @@
 # SwiftUI reference and comparison
 
-Open [GlassReference.xcodeproj](ios/GlassReference.xcodeproj) with Xcode 26. The **GlassReference** scheme is a standalone SwiftUI app. It imports the same photographs as the Flutter gallery from `liquid_glass_controls/example/assets`. Keep those two folders next to each other.
+Open [GlassReference.xcodeproj](ios/GlassReference.xcodeproj) with Xcode 26. The **GlassReference** scheme is a standalone SwiftUI app. The showcase uses generated gradient backdrops.
 
-The reference stays in SwiftUI even when the top selector changes. The selector is present to reserve the same area over the scrolling photo. The ordinary controls use SwiftUI defaults, glass styles, standard pickers and native presenters. The reference tab bar is the system TabView. The package's tab strip is a separate SwiftUI view so Flutter can own the route content.
+The reference stays in SwiftUI even when the top selector changes. The selector is present to reserve the same area over the scrolling backdrop. The ordinary controls use SwiftUI defaults, glass styles, standard pickers and native presenters. The reference tab bar is the system TabView. The package's tab strip is a separate SwiftUI view so Flutter can own the route content.
 
 ## Repeat the simulator capture
 

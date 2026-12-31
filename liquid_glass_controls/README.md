@@ -12,15 +12,18 @@ A Flutter plugin for touch-responsive glass controls on iOS and Android. Use a n
 
 ## Installation
 
-Version `0.2.0-beta.2` is a private beta candidate. To use it before publication on pub.dev, clone the repository and point your app’s `pubspec.yaml` at the directory containing the plugin’s own `pubspec.yaml`. For example, if the repository and your app are siblings:
+Version `0.2.0-beta.2` is available from GitHub. The pub.dev release is pending.
+
+Add the Git dependency to your app’s `pubspec.yaml`, then run `flutter pub get` and rebuild the app. To pin a specific revision, replace `main` with a commit SHA.
 
 ```yaml
 dependencies:
   liquid_glass_controls:
-    path: ../liquid_glass_controls/liquid_glass_controls
+    git:
+      url: https://github.com/Abhishek6353/liquid_glass_controls.git
+      ref: main
+      path: liquid_glass_controls
 ```
-
-Run `flutter pub get` and rebuild your app. The package declares its shaders. For a Git dependency, see the [repository installation instructions](https://github.com/Abhishek6353/liquid_glass_controls#install-the-private-beta).
 
 **Requirements:** Flutter 3.44+, Dart 3.12+ within the Dart 3 series, and Android API 24+ or iOS 15+. Building for iOS requires Xcode 26+. The minimum iOS 15 target still needs device verification.
 
@@ -145,6 +148,10 @@ flutter run
 
 From the package directory, run `flutter analyze` and `flutter test`. Run `flutter test` again from `example/` for gallery coverage. The gallery has been exercised on an iPhone 14, a Galaxy S24, an iOS 26.5 simulator, and an Android API 24 emulator. Screen-reader testing and component-by-component SwiftUI comparisons are ongoing.
 
+## Support
+
+Include the package revision, Flutter version, device and OS, rendering mode, and steps to reproduce any issue. [Report an issue on GitHub](https://github.com/Abhishek6353/liquid_glass_controls/issues/new)
+
 ## License
 
-The original source code uses the [MIT license](LICENSE). The optional comparison photos have [separate credits](example/README.md). This independent project has no affiliation with Apple.
+The original source code uses the [MIT license](LICENSE). This independent project has no affiliation with Apple.

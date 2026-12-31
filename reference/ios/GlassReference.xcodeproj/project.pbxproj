@@ -9,23 +9,15 @@
 /* Begin PBXBuildFile section */
 		36592EECD2A8F17737208B78 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBC0FB8929C9D441BA85FE2C /* Foundation.framework */; };
 		47A75A54CFEFDD0914192F69 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBC0FB8929C9D441BA85FE2C /* Foundation.framework */; };
-		491E80F396DE5DCA76DB4E3A /* boston.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9012E18B7FBB905A170667D9 /* boston.jpg */; };
 		58E2853280935630FBA6B8A1 /* GlassChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E4AFDEE356701260244A49C /* GlassChecks.swift */; };
-		5F68943678AEF068685C1A47 /* bay_bridge.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 08293F5B2BE7BA49859E2CBB /* bay_bridge.jpg */; };
-		5FDEE8C39AAF8A95E8C587B5 /* embarcadero.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D307E4EA3054B9FC81D539F4 /* embarcadero.jpg */; };
 		7EFFF679ADD21B1B0981F127 /* ReferenceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFCCC8DF59FAC9C5B54BC2D /* ReferenceApp.swift */; };
-		8DDEF3640528FA3AEB38FFF0 /* coast.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D7FFBE3ECBF8D9E998ED14C9 /* coast.jpg */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		08293F5B2BE7BA49859E2CBB /* bay_bridge.jpg */ = {isa = PBXFileReference; includeInIndex = 1; name = bay_bridge.jpg; path = ../../liquid_glass_controls/example/assets/bay_bridge.jpg; sourceTree = "<group>"; };
 		3E4AFDEE356701260244A49C /* GlassChecks.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassChecks.swift; sourceTree = "<group>"; };
 		83194E9DC06E5AF11E6C96C9 /* GlassChecks.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GlassChecks.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		9012E18B7FBB905A170667D9 /* boston.jpg */ = {isa = PBXFileReference; includeInIndex = 1; name = boston.jpg; path = ../../liquid_glass_controls/example/assets/boston.jpg; sourceTree = "<group>"; };
 		AFFCCC8DF59FAC9C5B54BC2D /* ReferenceApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReferenceApp.swift; sourceTree = "<group>"; };
 		CBC0FB8929C9D441BA85FE2C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		D307E4EA3054B9FC81D539F4 /* embarcadero.jpg */ = {isa = PBXFileReference; includeInIndex = 1; name = embarcadero.jpg; path = ../../liquid_glass_controls/example/assets/embarcadero.jpg; sourceTree = "<group>"; };
-		D7FFBE3ECBF8D9E998ED14C9 /* coast.jpg */ = {isa = PBXFileReference; includeInIndex = 1; name = coast.jpg; path = ../../liquid_glass_controls/example/assets/coast.jpg; sourceTree = "<group>"; };
 		DA77126A51CAE712CDA5E8FD /* GlassReference.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassReference.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -64,10 +56,6 @@
 				967C98551AA4F5F62A749026 /* Frameworks */,
 				AFFCCC8DF59FAC9C5B54BC2D /* ReferenceApp.swift */,
 				3E4AFDEE356701260244A49C /* GlassChecks.swift */,
-				9012E18B7FBB905A170667D9 /* boston.jpg */,
-				D7FFBE3ECBF8D9E998ED14C9 /* coast.jpg */,
-				08293F5B2BE7BA49859E2CBB /* bay_bridge.jpg */,
-				D307E4EA3054B9FC81D539F4 /* embarcadero.jpg */,
 			);
 			sourceTree = "<group>";
 		};
@@ -167,10 +155,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				491E80F396DE5DCA76DB4E3A /* boston.jpg in Resources */,
-				8DDEF3640528FA3AEB38FFF0 /* coast.jpg in Resources */,
-				5F68943678AEF068685C1A47 /* bay_bridge.jpg in Resources */,
-				5FDEE8C39AAF8A95E8C587B5 /* embarcadero.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
