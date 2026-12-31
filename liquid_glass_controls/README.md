@@ -6,7 +6,7 @@ A Flutter plugin for touch-responsive glass controls on iOS and Android. Use a n
 
 | Samsung Galaxy S24 · Flutter | iPhone 14 · SwiftUI |
 | :---: | :---: |
-| ![Switch and volume slider on the Galaxy S24](doc/galaxy-s24.webp) | ![Switch and volume slider on the iPhone 14](doc/iphone-14.webp) |
+| [Watch Android recording](https://github.com/Abhishek6353/liquid_glass_controls/blob/main/docs/demos/android.mp4) · 34 s | [Watch iPhone recording](https://github.com/Abhishek6353/liquid_glass_controls/blob/main/docs/demos/ios.mp4) · 35 s |
 
 [Components](#components) · [Rendering modes](#rendering-modes) · [Run the gallery](#run-the-gallery) · [Changelog](CHANGELOG.md)
 
