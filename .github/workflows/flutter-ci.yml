@@ -1,0 +1,50 @@
+name: Flutter CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-and-test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: liquid_glass_controls
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Flutter 3.47.2
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: flutter/flutter
+          ref: refs/tags/3.47.2
+          path: .flutter-sdk
+          persist-credentials: false
+
+      - name: Add Flutter to PATH
+        run: echo "$GITHUB_WORKSPACE/.flutter-sdk/bin" >> "$GITHUB_PATH"
+
+      - name: Install package dependencies
+        run: flutter pub get
+
+      - name: Install gallery dependencies
+        working-directory: liquid_glass_controls/example
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test package
+        run: flutter test
+
+      - name: Test gallery
+        working-directory: liquid_glass_controls/example
+        run: flutter test
