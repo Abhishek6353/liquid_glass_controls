@@ -47,7 +47,7 @@ The package guide includes a [complete runnable example](liquid_glass_controls/R
 
 | Area | Included controls |
 | --- | --- |
-| Actions and inputs | Buttons, icon buttons, switches, sliders, segmented controls, pickers, text fields, pickers |
+| Actions and inputs | Buttons, icon buttons, switches, sliders, segmented controls, pickers, text fields |
 | Navigation | Floating tab bars, navigation bars, toolbars, search bars |
 | Overlays | Menus, context menus, popovers, sheets, confirmation alerts |
 | Custom surfaces | Glass containers, grouped controls, configurable tint, radius, and refraction |
