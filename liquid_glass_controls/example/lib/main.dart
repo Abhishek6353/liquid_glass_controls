@@ -97,6 +97,7 @@ class _HomeState extends State<Home> {
     final dark = CupertinoTheme.brightnessOf(context) == Brightness.dark;
     final mode = GlassTheme.rendererOf(context);
     visited.add(index);
+    final keyboardVisible = MediaQuery.viewInsetsOf(context).bottom > 0;
     final top = MediaQuery.paddingOf(context).top;
     final bottom = MediaQuery.paddingOf(context).bottom;
     return CupertinoPageScaffold(
@@ -156,19 +157,20 @@ class _HomeState extends State<Home> {
                 ],
               ),
             ),
-            Positioned(
-              left: 14,
-              right: 14,
-              bottom: bottom + 6,
-              child: GlassTabBar(
-                index: index,
-                tabs: tabs,
-                onChanged: (i) {
-                  FocusManager.instance.primaryFocus?.unfocus();
-                  setState(() => index = i);
-                },
+            if (!keyboardVisible)
+              Positioned(
+                left: 14,
+                right: 14,
+                bottom: bottom + 6,
+                child: GlassTabBar(
+                  index: index,
+                  tabs: tabs,
+                  onChanged: (i) {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                    setState(() => index = i);
+                  },
+                ),
               ),
-            ),
           ],
         ),
       ),

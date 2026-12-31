@@ -101,4 +101,43 @@ void main() {
       }
     }
   });
+
+  for (final placeholder in ['Name', 'Search']) {
+    testWidgets('keyboard clears the floating tabs for $placeholder', (
+      t,
+    ) async {
+      t.view.devicePixelRatio = 1;
+      t.view.physicalSize = const Size(360, 800);
+      addTearDown(t.view.reset);
+
+      await t.pumpWidget(const Gallery());
+      await t.pumpAndSettle();
+      await t.tap(find.text('Controls').last);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Shader'));
+      await t.pumpAndSettle();
+      final field = find.byWidgetPredicate(
+        (widget) =>
+            widget is CupertinoTextField && widget.placeholder == placeholder,
+      );
+      expect(find.byType(GlassTabBar), findsOneWidget);
+
+      await t.tap(field);
+      await t.pump();
+      t.view.viewInsets = const FakeViewPadding(bottom: 300);
+      await t.pumpAndSettle();
+
+      expect(find.byType(GlassTabBar), findsNothing);
+      expect(t.getRect(field).bottom, lessThanOrEqualTo(500));
+      final editor = find.descendant(
+        of: field,
+        matching: find.byType(EditableText),
+      );
+      expect(t.widget<EditableText>(editor).focusNode.hasFocus, isTrue);
+
+      t.view.resetViewInsets();
+      await t.pumpAndSettle();
+      expect(find.byType(GlassTabBar), findsOneWidget);
+    });
+  }
 }
